@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/stayle.css">
+    <title>video chat </title>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo" id="logo"> 
+                <img src="/static/images/logo.png" alt="logo">
+            </div>
+            <img   src="/static/images/user.png" alt="user" class="usericon">
+           
+        </nav>
+       
+    </header>
+    
+    <section>
+        
+        <div class="left-stack">
+         <div class="box1" id="box1">
+            <video id="localVideo" playsinline autoplay muted></video>
+         </div>
+         <div class="box2" id="box2">
+            <video id="remoteVideo" playsinline autoplay></video>
+         </div>
+        </div>
+         
+        <div class="box3" id="box3">
+            <div class="command" id="command">
+              <button id="startButton"> start</button>
+              <button id="nextbutton"> next</button>
+            </div>
+              
+
+            <div class="chatbox" id="chatbox">
+    
+                 <div class="messages" id="messages">
+                         <div class="system-msg"> witing your partner</div>
+                </div>
+
+                   <div class="input-area">
+                         <textarea id="messageInput" placeholder="Type your message here..." disabled></textarea>
+                    <button id="sendButton" disabled>Send</button>
+            </div>
+
+</div>
+            
+        </div>
+    </section> 
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+     <script src="/static/main.js"></script> 
+</body>
+ 
+     
+ 
+</html>

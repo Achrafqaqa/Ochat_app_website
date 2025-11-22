@@ -1,0 +1,316 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+    background-color: beige;
+    background-repeat: no-repeat;
+    background-size: auto;
+    background-position: center;
+}
+nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: auto;
+    height: auto;
+    
+}
+
+.logo img{
+    width: 80px;
+    height: 80px;
+    margin: 10px;
+}
+.usericon{
+    display: flex;
+    align-self: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    margin: 10px;
+    
+}
+header{
+  background-color: rgb(241, 101, 101);  
+  padding: 10px;
+  margin: 20px;
+  border-radius: 15px;
+  border: 2px solid
+}
+  
+h5{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 23px;
+    font-weight: bold;
+    color: rgb(0, 0, 0);
+}
+p {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: medium;
+    font-weight: bold;
+    
+
+}
+h1{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    align-items: center;
+    margin: 5px;
+    text-align: center;
+
+
+
+   
+}
+section  {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgb(241, 101, 101);
+    padding: 10px;
+    margin: 20px ;
+    border-radius: 15px;
+    border: 2px solid;
+    height: 1200px;
+    width: auto;
+     
+}
+h3{
+    font-size: medium;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin: 15px;
+}
+h4{
+    color: rgb(255, 255, 255);
+    font-size: 40px;
+    margin: 30px;
+    font-style: italic;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  } 
+  
+.info{
+    display: flex;
+    flex-direction: column;
+    border: 3px solid;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 10px;
+    height: 200px;
+    width: 600px; 
+    background-color: beige;
+    box-sizing: border-box;
+    
+}
+
+
+.info ul li{
+    list-style: circle;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-size: large;
+    font-weight: 500;
+    list-style-type: decimal;
+    padding: 3px;
+    margin-left: 20px;
+}
+
+.profile{
+    display: flexbox;
+    border: 3px solid;
+    border-radius: 10px;
+    margin: 0;
+    padding: 20px;
+    height: 270px;
+    width: 600px; 
+    background-color: beige;
+    box-sizing: border-box;
+    margin: 10px;
+
+}
+.profile input {
+    width: 100%;
+    padding: 10px 10px;
+    margin:  0;
+    display: inline-block;
+    border: 1px solid #fffcfc;
+    box-sizing: border-box;
+    border-radius: 10px;
+}
+ 
+ /* تنسيق الحاوية الخارجية */
+.preferences-wrapper {
+    position: relative; /* ضروري جداً */
+    width: 100%;
+    max-width: 600px; /* تحكم في عرض الصندوق */
+    margin: 20px auto;
+    border: 3px solid #333;
+    border-radius: 15px;
+    overflow: hidden;
+    background-color: beige; /* لون خلفية الصندوق */
+}
+
+/* تنسيق كودك الأصلي */
+.preferences {
+    padding: 20px;
+    text-align: center;
+    transition: filter 0.4s ease; /* نعومة التحويل */
+}
+
+.preferences h1 {
+    font-size: 30px; 
+    font-weight: bold;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+     }
+.preferences h3 {   
+    font-size: 18px; 
+    margin-bottom: 15px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+     }
+     
+/* تنسيق الرينج ليكون مرتباً */
+.range { width: 100%; cursor: pointer; }
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* --- سحر الـ VIP --- */
+
+/* حالة القفل: تغبيش المحتوى */
+.preferences-wrapper.is-locked .preferences {
+    filter: blur(5px);
+    pointer-events: none; /* يمنع الضغط */
+    user-select: none;
+}
+
+/* طبقة الـ VIP */
+/* 1. الحالة الطبيعية (عندما يكون المستخدم مشتركاً VIP) */
+.vip-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    cursor: pointer;
+    
+    /* التغيير المهم هنا 👇 */
+    opacity: 0;            /* اجعلها شفافة */
+    pointer-events: none;  /* السحر هنا: اسمح للماوس بالمرور عبرها للأزرار بالأسفل */
+    transition: opacity 0.3s;
+}
+
+/* 2. حالة القفل (عندما يكون المستخدم غير مشترك) */
+.preferences-wrapper.is-locked .vip-overlay {
+    opacity: 1;            /* اجعلها مرئية */
+    pointer-events: auto;  /* فعّل استقبال النقرات لتظهر نافذة الدفع */
+}
+.lock-icon {
+    font-size: 2.5rem;
+    color: #ffd700;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.unlock-btn {
+    background: #ff4757;
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* --- تنسيق نافذة الدفع (Modal) --- */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+.hidden { display: none; }
+
+.modal-content {
+    background: #222;
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    border: 2px solid aqua;
+    width: 300px;
+}
+.buy-btn {
+    width: 100%;
+    padding: 10px;
+    background: rgb(247, 247, 110);
+    border: none;
+    margin-top: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.close-text {
+    background: none; border: none; color: #ccc; 
+    margin-top: 10px; cursor: pointer; text-decoration: underline;
+}
+
+
+.start-button {
+    background-color: aqua;
+    color: black;
+    text-decoration: none;
+    width: 150px;
+    height:80px;
+    border-radius: 30px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: large;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 5px;
+    transition: 0.9ms;
+}
+.a .start-button :hover{
+      opacity: 0.85;
+      transform: rotate(3);
+    
+}
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

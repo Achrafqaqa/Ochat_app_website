@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/land.css">
+    <title>Ochat - Welcome</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo" id="logo"> 
+                <img src="/static/images/logo.png" alt="logo">
+            </div>
+            <img   src="/static/images/user.png" alt="user" class="usericon">
+        </nav>
+    </header>
+
+    <section>
+        <h4> WILLCOM TO OCHAT</h4>
+        <h5> Connect with random people from around the word through video chat.</h5>
+        <form action="/" method="POST" id="joinForm"> 
+        <div class="info" id="info">
+            <h1> How it works:</h1>
+            <ul>
+                <li>Fill in your profile information below</li>
+                <li>Set you chat preferences</li>
+                <li>Just click "strat chat"</li>
+                <li>Talk as long as you want.or click "Skip"</li>
+            </ul>
+        </div>
+        <div class="profile" id="profile">
+            <h1>Profile:</h1>
+             <p>Display Name</p>
+             <input type="text" name="nickname" placeholder="your name here" >
+             <p>Age</p>
+             <input type="number" name="age" placeholder="your Age here">
+             <p>Your country</p>
+             <input type="text"   name="country" placeholder="your country"> 
+        </div>
+
+ <div class="preferences-wrapper is-locked" id="vipWrapper">
+
+    <div class="preferences" id="preferencesContent">
+        <h1>Chat preferences:</h1>
+        
+        <h3>I want to chat with:</h3>
+        <div class="gender-inputs">
+            <label for="Anyone">Anyone</label>
+            <input type="radio" name="gender" id="Anyone" value="any" checked>
+            
+            <label for="Men">Men</label>
+            <input type="radio" name="gender" id="Men" value="male">
+            
+            <label for="Women">Women</label>
+            <input type="radio" name="gender" id="Women" value="female">
+        </div>
+
+        <h3>Preferred age range:</h3>
+        <div class="range-container">
+            <input class="range" type="range" name="Age" id="Age" list="markers" min="0" max="100" step="25">
+            <datalist id="markers">
+                <option value="0"></option>
+                <option value="25"></option>
+                <option value="50"></option>
+                <option value="75"></option>
+                <option value="100"></option>
+            </datalist>
+            
+            <div class="range-labels">
+                <span>ANY AGE</span>
+                <span>18-25</span>
+                <span>26-36</span>
+                <span>37-50</span>
+                <span>+50</span>
+            </div>
+        </div>
+    </div>
+
+               <div class="vip-overlay" id="vipOverlay">
+                    <div class="lock-icon">👑 VIP ONLY</div>
+                     <button class="unlock-btn" > Explore the offer</button>
+                    </div>
+               </div>
+            
+
+               <div id="paywallModal" class="modal hidden">
+                    <div class="modal-content">
+                        <h2>👑  Upgrade to  VIP</h2>
+                         <p> Control the gender and the </p>
+                        <button id="buyVipBtn" class="buy-btn">Supscripe Now</button>
+                         <button id="closeModal" class="close-text">Close</button>
+                    </div>
+               </div>
+
+        <div class="but" id="but">
+             <a href="index.html"type="submit" > <button class="start-button"> START CHAT</button></a>
+         </div>
+</form>
+
+         
+    </section>
+
+    <script>
+        // العناصر
+const vipWrapper = document.getElementById('vipWrapper');
+const vipOverlay = document.getElementById('vipOverlay');
+const paywallModal = document.getElementById('paywallModal');
+const closeModal = document.getElementById('closeModal');
+const buyVipBtn = document.getElementById('buyVipBtn');
+
+// 1. عند الضغط على "استكشف العرض" أو أي مكان في القفل
+vipOverlay.addEventListener('click', () => {
+    paywallModal.classList.remove('hidden');
+});
+
+// 2. إغلاق النافذة
+closeModal.addEventListener('click', () => {
+    paywallModal.classList.add('hidden');
+});
+
+// 3. زر الشراء (فتح القفل)
+buyVipBtn.addEventListener('click', () => {
+    // إزالة كلاس القفل
+    vipWrapper.classList.remove('is-locked');
+    
+    // إخفاء النافذة
+    paywallModal.classList.add('hidden');
+    
+    alert("تم تفعيل اشتراك VIP! يمكنك الآن تغيير الإعدادات.");
+});
+    </script>
+</body>
+</html>
+        
+            
+ 
+ 
