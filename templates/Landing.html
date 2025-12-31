@@ -32,14 +32,14 @@
         <div class="profile" id="profile">
             <h1>Profile:</h1>
              <p>Display Name</p>
-             <input type="text" name="nickname" placeholder="your name here" >
+             <input type="text" name="nickname" placeholder="your name here" required>
              <p>Age</p>
              <input type="number" name="age" placeholder="your Age here">
              <p>Your country</p>
              <input type="text"   name="country" placeholder="your country"> 
         </div>
 
- <div class="preferences-wrapper is-locked" id="vipWrapper">
+ <div class="preferences-wrapper" id="vipWrapper">
 
     <div class="preferences" id="preferencesContent">
         <h1>Chat preferences:</h1>
@@ -77,25 +77,22 @@
         </div>
     </div>
 
-               <div class="vip-overlay" id="vipOverlay">
-                    <div class="lock-icon">👑 VIP ONLY</div>
-                     <button class="unlock-btn" > Explore the offer</button>
-                    </div>
-               </div>
-            
-
-               <div id="paywallModal" class="modal hidden">
-                    <div class="modal-content">
+            <div class="vip-overlay" id="vipOverlay" style="display: none !important;">
+                <div class="lock-icon">👑 VIP ONLY</div>
+                <button type="button" class="unlock-btn">Explore the offer</button>
+            </div>
+               <div id="paywallModal" class="modal hidden" style="display: none !important;">
+                     <div class="modal-content">
                         <h2>👑  Upgrade to  VIP</h2>
-                         <p> Control the gender and the </p>
-                        <button id="buyVipBtn" class="buy-btn">Supscripe Now</button>
-                         <button id="closeModal" class="close-text">Close</button>
-                    </div>
+                        <p> Control the gender and the </p>
+                    <button id="buyVipBtn" class="buy-btn">Subscribe Now</button>
+                    <button id="closeModal" class="close-text">Close</button>
                </div>
+            </div>
 
-        <div class="but" id="but">
+    <div class="but" id="but">
              <a href="index.html"type="submit" > <button class="start-button"> START CHAT</button></a>
-         </div>
+    </div>
 </form>
 
          

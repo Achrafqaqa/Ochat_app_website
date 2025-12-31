@@ -47,7 +47,9 @@ h1{
     }
 section{
     display: flex;
-    align-items:stretch;
+    flex-direction: column;
+    justify-items: center;
+    align-items:center;
     background-color: rgb(241, 101, 101);
     padding: 10px;
     margin: 20px ;
@@ -56,53 +58,55 @@ section{
 
 }
 .box1{
+    display: flex;
     background-color: aqua;
-    width: 400px;
-    height: 350px;
+    width: 600px;
+    height: 550px;
     border: 2px solid ;
     border-radius: 20px;
-    margin-bottom: 5px;
+    margin: 5px;
     
 }
 .box2{
+    display: flex;
+    flex-direction: row;
     background-color: aqua;
-    width: 400px;
-    height: 350px;
+    width: 600px;
+    height: 550px;
     border: 2px solid ;
     border-radius: 20px;
-    margin-top: 5px;
+    margin: 5px;
     
 }
 .left-stack{
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
     margin-right: 15px;
+    gap: 10px;
 }
  
 .box3 {
   display: flex; 
-  flex-direction: row; 
-  justify-content: flex-start;   
+  justify-content: center;
+  justify-content: space-between;   
   align-items: stretch;
-  width: 100%;   
-  min-height: 600px;
   background-color: aqua;
   border: 2px solid;
   border-radius: 20px;
-  background-color: aqua;
-  border: 2px solid;
-  border-radius: 20px;
-  width: 100%;  
-  height: 714px;
-     
+  height: 130px;
+  width: 1250px;
+  margin: 5px;
+      
  
 }
 video {
 background-color: aqua;
-width: 400px;
-height: 350px;
+width: 600px;
+height: 550px;
 object-fit: cover; /* السحر هنا: يملأ الصندوق ويقص الزوائد */
-    object-position: center;
+object-position: center;
 border-radius:15px;
 }
 button{
@@ -130,10 +134,11 @@ button:hover{
 
  .chatbox {
     display: flexbox;
-    flex-direction: column;
-    margin: 20px;
-    width: 700px; /* ليأخذ عرض القسم */
-    height: 680px;/* ليأخذ طول القسم */
+    flex-direction: row;
+    align-items: center;
+    margin: 15px;
+    width: 800px; /* ليأخذ عرض القسم */
+    height: 96px;/* ليأخذ طول القسم */
     background: beige;
     border-radius: 10px;
     overflow: hidden;
@@ -142,7 +147,7 @@ button:hover{
 
  .messages {
     flex-grow: 1; /* تأخذ المساحة المتبقية */
-    padding: 15px;
+    padding: 10px;
     overflow-y: auto; /* سكرول عمودي */
     display: flex;
     flex-direction: column;
@@ -151,7 +156,8 @@ button:hover{
 
  .input-area {
     display: flex;
-    padding: 10px;
+    padding: 9px;
+    height: 25px;
     background: rgb(247, 247, 200);
     gap: 10px;
     align-items: center;
@@ -167,13 +173,15 @@ textarea {
 }
 
 button#sendButton {
+    display: flex;
     background: #007bff;
-    color: white;
+    color: rgb(31, 16, 16);
     border: none;
     padding: 0 20px;
     border-radius: 20px;
     cursor: pointer;
     font-weight: bold;
+    align-items: center;
 }
 button#sendButton:disabled {
     background: #ccc;
@@ -210,3 +218,38 @@ button#sendButton:disabled {
     margin-bottom: 2px;
     display: block;
 }
+
+
+@media (max-width: 768px)  {
+    header nav {
+        width: 90%;
+    }
+
+    section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 90%;
+        height: 90%;
+    }
+    .left-stack {
+        flex-direction: row;
+        margin: 0;
+    }
+    .box1, .box2  {
+        width: 90%;
+        height: auto;
+        margin: 10px 0;
+    }
+    .box3 {
+        width: 90%;
+        flex-direction: column;
+        height: auto;
+    }
+    video {
+
+        width: 90%;
+        height: auto;
+    }
+}
+ 

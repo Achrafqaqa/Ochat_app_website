@@ -133,91 +133,72 @@ def handle_disconnect():
 @socketio.on('find_partner')
 def find_partner(data=None):
     sender_sid = request.sid
-    
-    # 1. جلب بياناتي من قاعدة البيانات
     current_user = User.query.filter_by(session_id=sender_sid).first()
     if not current_user: return
 
-    # 2. تحديد ماذا أريد (Filtering Logic)
-    # الافتراضي: أبحث عن أي شخص (Any)
+    # تحديد الرغبات
     target_gender = 'any'
-    
-    # إذا كنت VIP وأرسلت تفضيلات، سأحترمها
     if current_user.is_vip and data:
         target_gender = data.get('gender', 'any')
-        print(f"👑 VIP {current_user.nickname} filtering for: {target_gender}")
     
-    # 3. تسجيل رغبتي في الذاكرة
-    user_preferences[sender_sid] = {
-        'gender': target_gender
-    }
+    user_preferences[sender_sid] = {'gender': target_gender}
 
-    # 4. البحث عن شريك مناسب (Matching Algorithm)
+    print(f"🧐 SEARCH START: {current_user.nickname} ({current_user.gender}) wants -> {target_gender}")
+    print(f"📊 Current Waiting List: {waiting_users}")
+
     partner_found_sid = None
     
     for potential_sid in waiting_users:
-        # لا تربطني بنفسي
         if potential_sid == sender_sid: continue
         
-        # جلب بيانات الشخص المنتظر
         potential_user = User.query.filter_by(session_id=potential_sid).first()
         if not potential_user: continue
         
-        # جلب رغبات الشخص المنتظر
         potential_prefs = user_preferences.get(potential_sid, {'gender': 'any'})
         
-        # --- 🧠 شرط التوافق المتبادل ---
+        # --- طباعة المقارنة في التيرمينال ---
+        print(f"   ⚡ Comparing with: {potential_user.nickname} ({potential_user.gender}) who wants -> {potential_prefs['gender']}")
         
-        # أ) هل هو يطابق طلبي؟ (أبحث عن الكل OR جنسه هو ما أريد)
         match_my_wish = (target_gender == 'any') or (target_gender == potential_user.gender)
-        
-        # ب) هل أنا أطابق طلبه؟ (يبحث عن الكل OR جنسي هو ما يريد)
         match_their_wish = (potential_prefs['gender'] == 'any') or (potential_prefs['gender'] == current_user.gender)
         
+        print(f"      -> My Wish Met? {match_my_wish}")
+        print(f"      -> Their Wish Met? {match_their_wish}")
+
         if match_my_wish and match_their_wish:
             partner_found_sid = potential_sid
-            break # وجدنا الشريك!
+            break 
             
     if partner_found_sid:
-        # --- تم العثور على شريك ---
-        
-        # إزالة الشريك من الانتظار وحذف التفضيلات
+        # ... (نفس كود الربط السابق) ...
+        # تأكد من نسخ باقي كود الربط الموجود عندك سابقاً هنا
         waiting_users.remove(partner_found_sid)
         user_preferences.pop(partner_found_sid, None)
         user_preferences.pop(sender_sid, None)
         
-        # إنشاء الغرفة
         room_id = f"{sender_sid}-{partner_found_sid}"
         join_room(room_id, sid=sender_sid)
         join_room(room_id, sid=partner_found_sid)
         
-        # جلب بيانات الشريك من القاعدة
         partner_user = User.query.filter_by(session_id=partner_found_sid).first()
         
-        # بياناتي (للشريك)
-        my_info = {
-            'partnerName': current_user.nickname,
-            'partnerCountry': current_user.country
-        }
-        # بيانات الشريك (لي)
-        partner_info = {
-            'partnerName': partner_user.nickname,
-            'partnerCountry': partner_user.country
-        }
-
-        emit('match_found', {'room': room_id, 'role': 'initiator', **partner_info}, room=sender_sid)
-        emit('match_found', {'room': room_id, 'role': 'receiver', **my_info}, room=partner_found_sid)
+        emit('match_found', {
+            'room': room_id, 'role': 'initiator', 
+            'partnerName': partner_user.nickname, 'partnerCountry': partner_user.country
+        }, room=sender_sid)
         
-        print(f"✅ MATCHED: {current_user.nickname} ({current_user.gender}) <--> {partner_user.nickname} ({partner_user.gender})")
+        emit('match_found', {
+            'room': room_id, 'role': 'receiver',
+            'partnerName': current_user.nickname, 'partnerCountry': current_user.country
+        }, room=partner_found_sid)
+        print("✅ MATCH SUCCESS!")
 
     else:
-        # --- لم نجد أحداً ---
         if sender_sid not in waiting_users:
             waiting_users.append(sender_sid)
+        emit('waiting', {'message': 'Searching...'})
+        print("❌ No match found, added to waiting list.")
         
-        msg = f"Looking for {target_gender}..." if target_gender != 'any' else "Looking for anyone..."
-        emit('waiting', {'message': msg})
-
 @socketio.on('join_specific_room')
 def handle_join_room(data):
     join_room(data['room'])

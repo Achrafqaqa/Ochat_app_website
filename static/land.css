@@ -67,7 +67,7 @@ section  {
     flex-direction: column;
     align-items: center;
     background-color: rgb(241, 101, 101);
-    padding: 10px;
+    padding:  10px;
     margin: 20px ;
     border-radius: 15px;
     border: 2px solid;
@@ -96,7 +96,7 @@ h4{
     padding: 20px;
     margin: 10px;
     height: 200px;
-    width: 600px; 
+    width: auto; 
     background-color: beige;
     box-sizing: border-box;
     
@@ -114,7 +114,8 @@ h4{
 }
 
 .profile{
-    display: flexbox;
+    display: flex;
+    flex-direction: column;
     border: 3px solid;
     border-radius: 10px;
     margin: 0;
@@ -138,6 +139,7 @@ h4{
  
  /* تنسيق الحاوية الخارجية */
 .preferences-wrapper {
+    display: block;
     position: relative; /* ضروري جداً */
     width: 100%;
     max-width: 600px; /* تحكم في عرض الصندوق */
@@ -153,6 +155,7 @@ h4{
     padding: 20px;
     text-align: center;
     transition: filter 0.4s ease; /* نعومة التحويل */
+
 }
 
 .preferences h1 {
@@ -175,7 +178,12 @@ h4{
     font-weight: bold;
     margin-top: 5px;
 }
-
+.range-labels span {
+    flex: 1;
+    text-align: center;
+    font-size: 14px;
+    white-space: nowrap; /* يمنع كسر الكلمات */
+}
 /* --- سحر الـ VIP --- */
 
 /* حالة القفل: تغبيش المحتوى */
@@ -206,7 +214,7 @@ h4{
 }
 
 /* 2. حالة القفل (عندما يكون المستخدم غير مشترك) */
-.preferences-wrapper.is-locked .vip-overlay {
+.preferences-wrapper .islocked.vip-overlay {
     opacity: 1;            /* اجعلها مرئية */
     pointer-events: auto;  /* فعّل استقبال النقرات لتظهر نافذة الدفع */
 }
@@ -284,33 +292,58 @@ h4{
       transform: rotate(3);
     
 }
+.but{
+    justify-self: center;
+}
  
 
+       @media (max-width: 900px) {
 
+    section {
+        flex-direction: column;
+    }
 
+    .box3 {
+        width: 100%;
+    }
 
+    .left-stack {
+        width: 100%;
+    }
 
+    .command button {
+        width: 48%;
+        font-size: 14px;
+        padding: 8px;
+    }
 
+    textarea {
+        font-size: 14px;
+    }
 
+}
 
+/* 📱 Small phones */
+@media (max-width: 550px) {
 
+    nav .logo img {
+        width: 45px;
+    }
 
+    .usericon {
+        width: 35px;
+    }
 
+    .chatbox {
+        height: 350px;
+    }
 
+    .command button {
+        font-size: 13px;
+        padding: 7px;
+    }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    textarea {
+        height: 60px;
+    }
+}   
